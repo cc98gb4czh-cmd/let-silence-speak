@@ -1,0 +1,1454 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes, maximum-scale=1.5, minimum-scale=0.8">
+  <title>Let Silence Speak · 谜案追踪</title>
+  <style>
+    /* ========== 全局重置与现实风格样式 ========== */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    body {
+      font-family: 'Segoe UI', 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', 'Helvetica Neue', system-ui, sans-serif;
+      background: #eef2f5;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      padding: 12px;
+      margin: 0;
+    }
+
+    .ad-shop-full {
+      width: 100%;
+      max-width: 480px;
+      height: 94vh;
+      max-height: 860px;
+      background: #ffffff;
+      border-radius: 12px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      border: 1px solid #dce1e8;
+    }
+    .ad-shop-header {
+      background: #fff;
+      color: #1e293b;
+      padding: 14px 18px;
+      font-weight: 600;
+      font-size: 1.2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid #e9ecf2;
+    }
+    .ad-scroll-container {
+      flex: 1;
+      overflow-y: auto;
+      padding: 14px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      background: #f9fafc;
+    }
+    .ad-card {
+      background: #fff;
+      border-radius: 8px;
+      padding: 12px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.05);
+      border: 1px solid #edf0f5;
+      transition: 0.2s;
+    }
+    .ad-card:hover {
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+      border-color: #cbd5e1;
+    }
+    .ad-icon {
+      width: 56px;
+      height: 56px;
+      background: #f1f4f9;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.8rem;
+    }
+    .ad-text {
+      flex: 1;
+      font-weight: 500;
+      color: #334155;
+      font-size: 0.95rem;
+    }
+    .ad-price {
+      color: #b91c1c;
+      font-weight: 600;
+      font-size: 1.1rem;
+    }
+
+    .malware-popup {
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      background: #fff;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      padding: 24px 20px 20px;
+      z-index: 9999;
+      box-shadow: 0 16px 36px rgba(0, 0, 0, 0.25);
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+      width: 340px;
+    }
+    .popup-url-only {
+      background: #f8fafc;
+      padding: 14px 18px;
+      border-radius: 6px;
+      font-family: 'Consolas', monospace;
+      font-size: 1rem;
+      color: #1d4ed8;
+      border: 1px solid #d1d9e6;
+      cursor: pointer;
+      text-align: center;
+      letter-spacing: 0.5px;
+      transition: 0.2s;
+      word-break: break-all;
+      width: 100%;
+      text-decoration: underline;
+      font-weight: 500;
+    }
+    .popup-url-only:hover {
+      background: #eef2f6;
+      color: #1e3a8a;
+      border-color: #94a3b8;
+    }
+    .popup-close-x {
+      position: absolute;
+      top: 8px;
+      right: 14px;
+      font-size: 24px;
+      cursor: pointer;
+      color: #64748b;
+      font-weight: bold;
+      background: none;
+      border: none;
+    }
+
+    .scroll-text-stage {
+      width: 100%;
+      max-width: 720px;
+      background: #fff;
+      border-radius: 12px;
+      padding: 22px;
+      color: #1e293b;
+      height: 84vh;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.12);
+      border: 1px solid #dee4ec;
+    }
+    .auto-scroll-box {
+      flex: 1;
+      overflow-y: auto;
+      background: #fafbfd;
+      border-radius: 8px;
+      padding: 20px;
+      font-size: 1.1rem;
+      line-height: 2;
+      border: 1px solid #e2e8f0;
+      margin-bottom: 18px;
+      color: #334155;
+      white-space: pre-wrap;
+    }
+    .confirm-btn {
+      background: #1e293b;
+      border: none;
+      color: #fff;
+      font-weight: 600;
+      padding: 14px 32px;
+      border-radius: 6px;
+      font-size: 1.1rem;
+      cursor: pointer;
+      align-self: flex-end;
+      letter-spacing: 1px;
+    }
+
+    .game-main {
+      width: 100%;
+      max-width: 960px;
+      background: #f8fafc;
+      border-radius: 12px;
+      display: flex;
+      flex-direction: column;
+      height: 92vh;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.12);
+      border: 1px solid #cbd5e1;
+      overflow: hidden;
+    }
+    .top-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 12px 20px;
+      background: #fff;
+      border-bottom: 1px solid #e2e8f0;
+    }
+    .manual-btns {
+      display: flex;
+      gap: 8px;
+    }
+    .manual-btn {
+      background: #f1f5f9;
+      border: 1px solid #cbd5e1;
+      color: #1e293b;
+      padding: 8px 16px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-weight: 500;
+      font-size: 0.9rem;
+    }
+    .case-select-area {
+      padding: 24px;
+      display: flex;
+      gap: 24px;
+      flex-wrap: wrap;
+    }
+    .case-card {
+      background: #fff;
+      border: 2px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 20px;
+      width: 260px;
+      cursor: pointer;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.04);
+    }
+    .case-title {
+      font-weight: 700;
+      font-size: 1.2rem;
+      margin-bottom: 8px;
+      color: #0f172a;
+    }
+    .case-desc {
+      color: #475569;
+      font-size: 0.9rem;
+    }
+    .locked-case {
+      opacity: 0.7;
+      cursor: not-allowed;
+      background: #f1f5f9;
+    }
+    .env-tabs {
+      display: flex;
+      gap: 4px;
+      padding: 10px 16px;
+      background: #f1f5f9;
+      border-bottom: 1px solid #e2e8f0;
+      flex-shrink: 0;
+    }
+    .env-tab {
+      padding: 10px 20px;
+      background: #e2e8f0;
+      border: none;
+      border-radius: 6px 6px 0 0;
+      cursor: pointer;
+      font-weight: 500;
+      color: #475569;
+      font-size: 0.9rem;
+    }
+    .env-tab.active {
+      background: #fff;
+      color: #1e293b;
+      font-weight: 600;
+    }
+    .env-content {
+      flex: 1;
+      overflow-y: auto;
+      padding: 16px;
+      background: #fff;
+      min-height: 0;
+    }
+    .scene-item {
+      display: inline-block;
+      background: #f8fafc;
+      border: 2px solid #cbd5e1;
+      border-radius: 8px;
+      padding: 14px 20px;
+      margin: 6px;
+      font-weight: 600;
+      color: #1e293b;
+      cursor: pointer;
+      transition: 0.2s;
+      font-size: 0.95rem;
+    }
+    .scene-item:hover {
+      background: #fef9e7;
+      border-color: #eab308;
+      transform: translateY(-2px);
+    }
+    .uniform-btn {
+      display: block;
+      width: 100%;
+      text-align: left;
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      padding: 14px 16px;
+      margin: 8px 0;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: 500;
+      color: #1e293b;
+      transition: 0.2s;
+      font-size: 0.95rem;
+    }
+    .uniform-btn:hover {
+      background: #eff6ff;
+      border-color: #3b82f6;
+    }
+    .uniform-btn.new {
+      border-left: 4px solid #f59e0b;
+      background: #fffbeb;
+    }
+    .notebook-footer {
+      background: #fff;
+      padding: 12px 18px;
+      border-top: 1px solid #e2e8f0;
+      flex-shrink: 0;
+    }
+    .clue-progress {
+      font-weight: 600;
+      color: #0f172a;
+      font-size: 0.9rem;
+    }
+    .clue-list-container {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      list-style: none;
+      max-height: 55px;
+      overflow-y: auto;
+      margin-top: 4px;
+    }
+    .clue-list-container li {
+      background: #f1f5f9;
+      padding: 4px 10px;
+      border-radius: 4px;
+      font-size: 0.8rem;
+      border-left: 3px solid #64748b;
+    }
+    .deduce-btn-bottom {
+      position: fixed;
+      bottom: 30px;
+      right: 30px;
+      background: #1e293b;
+      border: none;
+      color: white;
+      font-weight: 600;
+      padding: 14px 30px;
+      border-radius: 8px;
+      font-size: 1.1rem;
+      cursor: pointer;
+      z-index: 50;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+      display: none;
+    }
+    .deduce-btn-bottom.visible {
+      display: block;
+    }
+    .hidden {
+      display: none !important;
+    }
+
+    .modal-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.55);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 1000;
+      visibility: hidden;
+    }
+    .modal-content-white {
+      background: #fff;
+      max-width: 650px;
+      width: 90%;
+      border-radius: 12px;
+      padding: 28px;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+      border: 1px solid #cbd5e1;
+      text-align: left;
+      max-height: 80vh;
+      overflow-y: auto;
+    }
+    .modal-content-white h3 {
+      margin-bottom: 16px;
+      color: #0f172a;
+      font-size: 1.2rem;
+    }
+    .modal-content-white .modal-body {
+      line-height: 1.8;
+      font-size: 0.95rem;
+      color: #334155;
+    }
+    .btn-green {
+      background: #16a34a;
+      color: white;
+      border: none;
+      padding: 14px 28px;
+      border-radius: 8px;
+      font-weight: 600;
+      cursor: pointer;
+      font-size: 1rem;
+    }
+    .btn-red {
+      background: #b91c1c;
+      color: white;
+      border: none;
+      padding: 14px 28px;
+      border-radius: 8px;
+      font-weight: 600;
+      cursor: pointer;
+      font-size: 1rem;
+    }
+    .btn-gray {
+      background: #475569;
+      color: white;
+      border: none;
+      padding: 10px 24px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-weight: 500;
+      margin-top: 16px;
+    }
+    .deduce-option-btn {
+      display: block;
+      width: 100%;
+      margin: 8px 0;
+      background: #f8fafc;
+      color: #000;
+      border: 1px solid #cbd5e1;
+      padding: 14px;
+      border-radius: 8px;
+      font-size: 1rem;
+      cursor: pointer;
+      text-align: left;
+    }
+
+    .wechat-modal-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.65);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 3000;
+      visibility: hidden;
+    }
+    .close-wechat-btn {
+      position: absolute;
+      top: -10px;
+      right: -10px;
+      width: 34px;
+      height: 34px;
+      background: #fff;
+      border-radius: 50%;
+      border: 2px solid #ddd;
+      font-size: 1.2rem;
+      cursor: pointer;
+      z-index: 10;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #333;
+      font-weight: bold;
+    }
+    .wechat-phone {
+      width: 390px;
+      height: 650px;
+      background: #ededed;
+      border-radius: 20px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+      font-family: 'PingFang SC', 'Microsoft YaHei', sans-serif;
+    }
+    .wechat-status-bar {
+      background: #ededed;
+      padding: 8px 16px;
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.75rem;
+      color: #000;
+      font-weight: 500;
+    }
+    .wechat-title-bar {
+      background: #ededed;
+      padding: 10px 16px;
+      font-size: 1rem;
+      font-weight: 700;
+      text-align: center;
+      border-bottom: 1px solid #d9d9d9;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      min-height: 42px;
+    }
+    .wechat-back-btn {
+      color: #000;
+      font-size: 0.9rem;
+      cursor: pointer;
+      background: none;
+      border: none;
+      font-weight: 500;
+      visibility: hidden;
+    }
+    .wechat-back-btn.visible {
+      visibility: visible;
+    }
+    .wechat-content {
+      flex: 1;
+      background: #fff;
+      overflow-y: auto;
+    }
+    .chat-list-item {
+      display: flex;
+      align-items: center;
+      padding: 14px 16px;
+      border-bottom: 1px solid #f5f5f5;
+      cursor: pointer;
+    }
+    .avatar {
+      width: 46px;
+      height: 46px;
+      border-radius: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.3rem;
+      margin-right: 12px;
+      color: #fff;
+      font-weight: bold;
+    }
+    .avatar-s {
+      background: #ff9f43;
+    }
+    .avatar-j {
+      background: #6c5ce7;
+    }
+    .avatar-l {
+      background: #00b894;
+    }
+    .avatar-y {
+      background: #e17055;
+    }
+    .chat-info {
+      flex: 1;
+    }
+    .chat-name {
+      font-size: 0.95rem;
+      font-weight: 500;
+      color: #000;
+    }
+    .chat-preview {
+      font-size: 0.8rem;
+      color: #999;
+      margin-top: 3px;
+    }
+    .chat-messages {
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      background: #f0f0f0;
+      min-height: 100%;
+    }
+    .message-bubble {
+      max-width: 72%;
+      padding: 10px 14px;
+      border-radius: 8px;
+      font-size: 0.85rem;
+      line-height: 1.5;
+    }
+    .message-sent {
+      background: #95ec69;
+      align-self: flex-end;
+    }
+    .message-received {
+      background: #fff;
+      border: 1px solid #e4e4e4;
+      align-self: flex-start;
+    }
+    .wechat-tab-bar {
+      background: #f7f7f7;
+      display: flex;
+      border-top: 1px solid #d9d9d9;
+      padding: 4px 0 6px;
+    }
+    .wechat-tab {
+      flex: 1;
+      text-align: center;
+      font-size: 0.65rem;
+      color: #999;
+      cursor: pointer;
+    }
+    .wechat-tab.active {
+      color: #07c160;
+    }
+    .account-switch-item {
+      background: #fff;
+      padding: 14px;
+      margin-bottom: 10px;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      cursor: pointer;
+      border: 2px solid transparent;
+    }
+    .account-switch-item.current {
+      border-color: #07c160;
+    }
+    .info-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin: 8px 0;
+    }
+    .info-card {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 8px;
+      padding: 14px;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+    .info-card:hover {
+      background: #eff6ff;
+      border-color: #3b82f6;
+    }
+    .info-card .info-name {
+      font-weight: 600;
+      color: #0f172a;
+      margin-bottom: 4px;
+    }
+    .info-card .info-detail {
+      font-size: 0.85rem;
+      color: #64748b;
+    }
+    .section-title {
+      font-weight: 700;
+      color: #0f172a;
+      margin: 16px 0 8px;
+      font-size: 1rem;
+      border-bottom: 2px solid #e2e8f0;
+      padding-bottom: 6px;
+    }
+    .guide-text {
+      line-height: 2;
+      font-size: 0.95rem;
+      color: #334155;
+      padding: 12px;
+      background: #f9fafb;
+      border-radius: 8px;
+      border: 1px solid #e2e8f0;
+    }
+    .confession-text {
+      line-height: 2.2;
+      font-size: 1rem;
+      color: #1e293b;
+      padding: 16px;
+      background: #fefce8;
+      border-radius: 8px;
+      border: 1px solid #fde68a;
+      white-space: pre-wrap;
+    }
+  </style>
+</head>
+<body>
+  <div style="width:100%;display:flex;justify-content:center;">
+    <div id="stageAd" class="ad-shop-full">
+      <div class="ad-shop-header">🔥 限时特惠 · Let Silence Speak</div>
+      <div class="ad-scroll-container" id="adScrollContent"></div>
+      <div style="padding:8px;text-align:center;color:#64748b;">⬆️ 滑动浏览更多 ⬆️</div>
+    </div>
+    <div id="malwarePopup" class="malware-popup">
+      <button class="popup-close-x" id="popupCloseX">✖</button>
+      <div class="popup-url-only" id="trapUrl">https://www.亚洲午夜dhjk.com/</div>
+    </div>
+    <div id="stageScrollText" class="scroll-text-stage hidden">
+      <h3>📜 神秘讯息</h3>
+      <div class="auto-scroll-box" id="autoTextContainer">
+        <p>你终究还是来了，我已经等你好久了。</p><p>看你骨骼惊奇，好奇心旺盛，一定是推理界的一把好手，我们就需要像你这样的天才来帮助我们勘破迷题，寻找真相。</p><p>什么？你问我我是谁？说白了，你这个问题就是白说了，如果我想告诉你，我一开始就会自我介绍了。</p><p>好了，时间不多了，这些简单的客套我们都先收一收，真相在等待着你，赏金在等待着我（咳咳，这不重要）。</p><p>你准备好了吗？准备好进入推理的世界了吗？</p><p>很好，非常好，太好了！</p><p>Gogogo！出发喽~</p>
+      </div>
+      <div style="text-align:right;"><button class="confirm-btn" id="confirmToGameBtn">✔ 确认进入游戏</button></div>
+    </div>
+    <div id="stageGame" class="game-main hidden">
+      <div class="top-bar"><span style="font-weight:700;">🕵️ Let Silence Speak</span><div class="manual-btns"><button class="manual-btn" data-manual="guide">📘 玩法</button><button class="manual-btn" data-manual="search">🔍 检索</button><button class="manual-btn" data-manual="wiki">📚 百科</button></div></div>
+      <div id="caseSelectScreen" class="case-select-area">
+        <div class="case-card" id="case1Card"><div class="case-title">📁 沉默的宿舍</div><div class="case-desc">一名女大学生失踪后被发现死亡，室友的梦境似乎预言了这一切...</div></div>
+        <div class="case-card locked-case"><div class="case-title">🔒 未完待续</div><div class="case-desc">新的案件即将开启……</div></div>
+      </div>
+      <div id="caseExploreScreen" class="hidden" style="flex:1;display:flex;flex-direction:column;min-height:0;">
+        <div class="env-tabs">
+          <button class="env-tab active" data-env="scene">🏚️ 案发现场</button>
+          <button class="env-tab" data-env="dorm">🏠 宿舍</button>
+          <button class="env-tab" data-env="archive">📋 案件档案</button>
+        </div>
+        <div class="env-content" id="envContent"></div>
+        <div class="notebook-footer">
+          <div class="clue-progress" id="clueProgress">📓 线索收集：0/9 (关键0/3)</div>
+          <ul class="clue-list-container" id="clueListGame"></ul>
+        </div>
+      </div>
+    </div>
+    <div id="manualModal" class="modal-overlay"><div class="modal-content-white"><h3 id="manualTitle"></h3><input type="text" id="manualSearchInput" placeholder="搜索关键词..." style="width:100%;padding:10px;border-radius:6px;border:1px solid #cbd5e1;margin:8px 0;"><div id="manualContent" style="max-height:250px;overflow-y:auto;background:#f9fafb;padding:12px;border-radius:6px;text-align:left;font-size:0.9rem;"></div><button class="btn-gray" id="closeManualBtn">关闭</button></div></div>
+    <div id="genericModal" class="modal-overlay"><div class="modal-content-white"><p id="genericModalText" style="line-height:1.8;font-size:0.95rem;"></p><button class="btn-gray" id="genericCloseBtn">确定</button></div></div>
+    <div id="detailModal" class="modal-overlay"><div class="modal-content-white"><h3 id="detailModalTitle"></h3><div id="detailModalBody" class="modal-body"></div><button class="btn-gray" id="closeDetailBtn">关闭</button></div></div>
+    <div id="deduceModal" class="modal-overlay"><div class="modal-content-white"><h3>🔎 推理</h3><p id="deduceQuestion" style="margin:16px 0;font-size:1rem;"></p><div id="deduceOptions"></div></div></div>
+    <div id="wechatModal" class="wechat-modal-overlay"><div style="position:relative;"><button class="close-wechat-btn" id="closeWechatBtn">✕</button><div class="wechat-phone" id="wechatPhone"></div></div></div>
+  </div>
+  <script>
+    (function() {
+      const collectedClues = new Set();
+      const KEY_CLUES = new Set(['⭐保健品', '⭐S手机', '⭐J账号切换']);
+      let playerAnswers = [];
+      let wechatAccount = 'S';
+      let unlockedS2 = false,
+        unlockedL2 = false,
+        unlockedY2 = false,
+        unlockedCadre2 = false;
+      let clueCount = 9;
+      let deduceBtnVisible = false;
+
+      const clueMap = {
+        corpse: [{ name: '尸体检查', isKey: false, desc: '尸体无明显外伤，详细信息还需等待尸检报告。' }],
+        sceneEnv: [{ name: '现场环境', isKey: false, desc: '近来多雨，现场已被雨水冲刷，无任何线索。' }],
+        cabinet: [
+          { name: '⭐保健品', isKey: true, desc: '柜子上有几瓶保健品（关键线索）' },
+          { name: 'S洗漱用品', isKey: false, desc: 'S的洗漱用品摆放整齐。' },
+          { name: 'J洗漱用品落灰', isKey: false, desc: 'J的洗漱用品有轻微的落灰痕迹。' }
+        ],
+        Jbed: [{ name: 'J床铺落灰', isKey: false, desc: 'J的床铺有轻微落灰痕迹。' }],
+        Sdesk: [{ name: '⭐S手机', isKey: true, desc: 'S的手机放在桌上，可以查看微信。' }],
+        Jdesk: [{ name: 'J书桌落灰', isKey: false, desc: 'J的书桌有轻微的落灰痕迹。' }]
+      };
+
+      const personInfo = {
+        J: { name: '死者J', detail: '女，20岁，盛京大学大三学生。性格内向悲观，与室友S关系最为密切。' },
+        S: { name: 'S（班长）', detail: '女，19岁，盛京大学大三学生，班级班长。为死者同班同学、室友，关系密切。性格开朗但近期因J的状态感到疲惫。' },
+        L: { name: 'L', detail: '女，18岁，盛京大学大三学生，为死者同班同学，关系密切。与S关系更好，通过S认识J。' },
+        Y: { name: 'Y', detail: '女，19岁，盛京大学大三学生，为死者同系同学，关系密切。与S经常一起打游戏，与J几乎没有直接交集。' }
+      };
+
+      const testimonies = {
+        S: `我们4个人关系一直很好，但是J跟我的关系会更亲近一些，我们几乎形影不离、无话不谈。但是其实她跟其他两个人关系也很好，我们在一起很开心。据我了解，除了我以外，她可能跟L的关系也会相对好一点，她们俩也会聊一些心事，她也跟我说过，L是她为数不多可以交心的朋友之一了（另一个可能是我）。<br><br>我在梦中杀死她的前段时间我们的关系出现了一些问题，其实表面上没有明确的吵架，只是氛围很奇怪，说话都很敷衍，感觉爱答不理，所以我心里是很不舒服的，但是其实没有到想要杀她的程度，我不知道为什么会做这种梦，也不知道为什么她真的就死了。`,
+        L: `我跟J并不是很熟，其实我跟S的关系更好，但是确实也跟J有过交集，S经常会提到她，我们还一起聊过天，当时聊的确实很开心。但是说实话，是因为有S在的缘故，因为跟J的交谈中，我觉得她是一个很悲观，性格有点逆来顺受的性格，负能量有点强。但是S是那种没心没肺的感觉，她俩像没头脑和不高兴。S其实最近也跟我说过有点受不了J的状态了，有点恨铁不成钢。`,
+        Y: `我可以知道为什么会来问我吗？我可以说是跟J没有交集啊！我跟她甚至不是一个班的，也没见过她！我跟S的关系更好，我们军训的时候就在一起玩了，她总来我宿舍跟我一起打游戏，确实是听S提起过她，之前我还说不行的话你就把她带来跟我们一起玩呗，S说她邀请过，但是J说自己不会打游戏，而且自己性格太闷了，怕扫大家的兴，所以一次也没来过。<br><br>啊，我也可能见过她，毕竟是一个系的，但是确实没太注意，不太关注别人的事情。不过之前打游戏的时候确实听S跟她打过电话，感觉S说话挺不客气的，但是她一直说话都挺不客气的，我们相处状态就这样，也没觉得有什么奇怪的。不过我总看到S发一长串话，J好像回复的很慢。`,
+        导员: `没什么印象，大学生一般不是班干部也很少见得到人，班级群里有，但是不怎么说话。相对来看应该是比较听话的学生，总惹事的话印象会更深刻点。S我倒是知道，她之前被评为优秀班干部，参加过学校新闻部的采访，还出了一篇报道呢。`,
+        其他同学: `印象不多，除了平时上课，其他时间只跟固定的朋友玩，不太关注其他人。`,
+        班干部: `班会的签到簿上是全勤，每次发消息也都会回复收到，但是确实也印象不多，微信上找过她，回复不是很快，但是都会回。`,
+        S2: `问：可以描述一下梦的内容吗？<br><br>答：梦的内容我真的记得不是很清楚了，但是我隐约记得我跟她吵了架，可能是因为我最近对她有点没耐心了，因为她的性格是那种逆来顺受，总是吃力不讨好，帮别人做很多事情但是其实最后也就只获得了口头上的谢谢。她的家里人让她做她不愿意做的事情她也不反抗。但是她又不开心，所以就总是很悲观，觉得自己很差劲，抗压能力也很低，觉得自己配不上别人的喜欢，觉得自己这辈子就这样了，觉得生活没意思。而且每次出现问题她也不解决，要么就是沉默，要么就是转移话题，不解决问题，也不解决情绪，试图用时间去抹平。我总是试图去改变她，想让她自洽，也想让她强大起来，道理也讲了，软的硬的都来了，完全没用，下次遇到事情还是这样，很多次了，所以每次吵架都很累，慢慢我也就没耐心了。梦里面吵什么我已经不记得了，但是最后我真的受不了她那副软柿子的样子了，就说不然你去死算了。也不知道我手里哪来刀，她就看着我说，可能死也是个解脱，又是这样，我真没招了，一气之下就扎过去了。后来梦醒了，我真当是个梦，也没太在意，之后她真的失踪了三天我才感觉到不对，就去报警了。`,
+        L2: `问：S是个什么样的人？<br><br>答：S这个人真挺好的，很热心，会经常给人帮忙，有的时候我都觉得她有点热心过头了，但是热心也没啥错，也不能多说啥吧。而且你说她乐观吧，她确实也是那种悲观的乐观主义者，总把事情想的太坏，有的时候跟她说点高兴的事，她也爱泼冷水，但是这都无伤大雅，人还是很好的。不过最近这段时间S状态确实不好，我听说她是跟J吵架了，我也没太在意，人有的时候心情不好那不是很正常吗，我们朋友之间遇到这种情况也不会追着问，她说我就听，劝劝她，她不说我也不能在人家伤口上撒盐。这几天她确实问过我有没有联系J，她说好几天没找到她了，还让我帮忙找，我给J打电话，但是没人接，发消息也不回。<br><br>问：你见过J吗？<br><br>答：我没见过啊，你之前也没问过我啊，我都是在手机里跟她俩聊天的，我给S打电话，J跟她在一起这种。<br><br>问：同班同学这么久，你没见过J？<br><br>答：没有啊。<br><br>问：那签到簿？<br><br>答：我见过S帮J签到，我还问过S，S说她去上厕所了，之后我也就没在意。`,
+        Y2: `问：最近S有什么异常吗？<br><br>答：最近S好像不怎么喜欢打游戏了，我找她好几次她都拒绝我，而且也好久没来我寝室跟我们玩了，也不知道是不是遇到什么事情了。以前她可是随叫随到的，现在发消息都回得很慢，感觉整个人都变了。`,
+        其他班干部2: `班长人真的很好，大部分事情都亲力亲为，像是做学生名单、签到簿这种小事都是自己去做。她真的帮了我们很多忙，我们都挺依赖她的。`
+      };
+
+      const chatData = {
+        S: {
+          J: [
+            { sender: 'S', text: 'J，你今天怎么没来上课？老师点名了。', time: '周一 09:15' },
+            { sender: 'J', text: '我有点不舒服，在宿舍躺着。', time: '周一 09:18' },
+            { sender: 'S', text: '又不舒服？你这周都第三次了。要不要我帮你带饭？', time: '周一 09:20' },
+            { sender: 'J', text: '不用了，我没胃口。谢谢你。', time: '周一 09:22' },
+            { sender: 'S', text: '你这样不行啊，总是不吃饭身体会更差的。', time: '周一 09:23' },
+            { sender: 'J', text: '我知道……但是真的吃不下。', time: '周一 09:25' },
+            { sender: 'S', text: '算了，我下课去给你买点粥，你必须吃。', time: '周一 09:26' },
+            { sender: 'J', text: '……好，谢谢你。你对我真好。', time: '周一 09:28' },
+            { sender: 'S', text: '你最近状态真的很差，要不要去心理咨询室看看？', time: '周三 14:10' },
+            { sender: 'J', text: '我不想去，去了也没用。', time: '周三 14:15' },
+            { sender: 'S', text: '你都没去过怎么知道没用？我陪你去行不行？', time: '周三 14:16' },
+            { sender: 'J', text: '真的不用了……我不想给别人添麻烦。', time: '周三 14:20' },
+            { sender: 'S', text: '你不是麻烦！你能不能不要总是这样？我真的很担心你。', time: '周三 14:22' },
+            { sender: 'J', text: '对不起……', time: '周三 14:25' },
+            { sender: 'S', text: '……算了，我不说了。你好好休息。', time: '周三 14:30' },
+            { sender: 'S', text: 'J？你在吗？', time: '周五 20:05' },
+            { sender: 'S', text: '怎么不回消息？都两天了。', time: '周六 08:30' },
+            { sender: 'S', text: 'J！看到消息回我一下！你家里人联系不上你，他们找我问问情况。', time: '周六 15:42' },
+            { sender: 'S', text: '你到底去哪了？我很担心。', time: '周日 11:10' }
+          ],
+          L: [
+            { sender: 'L', text: 'S！周末要不要一起去看电影？', time: '上周五 18:30' },
+            { sender: 'S', text: '好啊，什么电影？', time: '上周五 18:32' },
+            { sender: 'L', text: '最近那个悬疑片，评分挺高的！', time: '上周五 18:33' },
+            { sender: 'S', text: '可以！叫上J一起吗？', time: '上周五 18:34' },
+            { sender: 'L', text: 'emmm……你确定她会出来？上次约她她说不喜欢看电影。', time: '上周五 18:35' },
+            { sender: 'S', text: '也是，那我问问她吧。', time: '上周五 18:36' },
+            { sender: 'L', text: '说实话，S，我觉得你最近对J太上心了，自己都累了吧？', time: '周二 21:10' },
+            { sender: 'S', text: '她状态不好，我总不能不管吧。', time: '周二 21:12' },
+            { sender: 'L', text: '可是你也得照顾自己啊。你最近心情也不好，我看得出来。', time: '周二 21:13' },
+            { sender: 'S', text: '……我就是觉得有点无力。怎么帮她都没用。', time: '周二 21:15' },
+            { sender: 'L', text: '有些人你帮不了的，你得接受这个。', time: '周二 21:16' },
+            { sender: 'S', text: '你有没有联系到J？她好几天没消息了。', time: '周六 16:00' },
+            { sender: 'L', text: '没有啊，我打电话没人接，发消息也不回。', time: '周六 16:05' }
+          ],
+          Y: [
+            { sender: 'Y', text: 'S！上号！就差你了！', time: '上周六 20:00' },
+            { sender: 'S', text: '来了来了！等我两分钟。', time: '上周六 20:01' },
+            { sender: 'Y', text: '你今天怎么这么慢？平时不是随叫随到吗？', time: '上周六 20:03' },
+            { sender: 'S', text: '刚跟J打了个电话，她情绪不太好。', time: '上周六 20:04' },
+            { sender: 'Y', text: '又是J啊……你俩真是形影不离。', time: '上周六 20:05' },
+            { sender: 'S', text: 'Y，你有没有觉得我最近脾气变差了？', time: '周三 22:30' },
+            { sender: 'Y', text: '啊？还好吧，你一直都挺冲的哈哈。', time: '周三 22:32' },
+            { sender: 'S', text: '我是认真的。我觉得我对J越来越没耐心了。', time: '周三 22:33' },
+            { sender: 'Y', text: '正常吧，谁长期对着一个负能量爆棚的人都会累。', time: '周三 22:34' },
+            { sender: 'S', text: '但她是我的朋友啊，我不应该这样……', time: '周三 22:35' },
+            { sender: 'Y', text: '朋友也是相互的，她给过你什么？', time: '周三 22:36' }
+          ]
+        },
+        J: {
+          S: [
+            { sender: 'S', text: 'J，你今天怎么没来上课？老师点名了。', time: '周一 09:15' },
+            { sender: 'J', text: '我有点不舒服，在宿舍躺着。', time: '周一 09:18' },
+            { sender: 'S', text: '又不舒服？你这周都第三次了。要不要我帮你带饭？', time: '周一 09:20' },
+            { sender: 'J', text: '不用了，我没胃口。谢谢你。', time: '周一 09:22' },
+            { sender: 'S', text: '你这样不行啊，总是不吃饭身体会更差的。', time: '周一 09:23' },
+            { sender: 'J', text: '我知道……但是真的吃不下。', time: '周一 09:25' },
+            { sender: 'S', text: '算了，我下课去给你买点粥，你必须吃。', time: '周一 09:26' },
+            { sender: 'J', text: '……好，谢谢你。你对我真好。', time: '周一 09:28' },
+            { sender: 'S', text: '你最近状态真的很差，要不要去心理咨询室看看？', time: '周三 14:10' },
+            { sender: 'J', text: '我不想去，去了也没用。', time: '周三 14:15' },
+            { sender: 'S', text: '你都没去过怎么知道没用？我陪你去行不行？', time: '周三 14:16' },
+            { sender: 'J', text: '真的不用了……我不想给别人添麻烦。', time: '周三 14:20' },
+            { sender: 'S', text: '你不是麻烦！你能不能不要总是这样？我真的很担心你。', time: '周三 14:22' },
+            { sender: 'J', text: '对不起……', time: '周三 14:25' },
+            { sender: 'S', text: '……算了，我不说了。你好好休息。', time: '周三 14:30' },
+            { sender: 'S', text: 'J？你在吗？', time: '周五 20:05' },
+            { sender: 'S', text: '怎么不回消息？都两天了。', time: '周六 08:30' },
+            { sender: 'J', text: 'S，如果有一天我不在了，你会记得我吗？', time: '周四 02:33' },
+            { sender: 'J', text: '算了，当我没问。晚安。', time: '周四 02:35' }
+          ],
+          L: [
+            { sender: 'L', text: 'J，S说你最近状态不好，你还好吗？', time: '周二 20:00' },
+            { sender: 'J', text: '还好，谢谢你关心。', time: '周二 20:10' }
+          ],
+          Y: [
+            { sender: 'Y', text: 'J！S说你不打游戏，那要不要试试看？我可以教你！', time: '上个月 15:00' },
+            { sender: 'J', text: '谢谢，但是我真的不太会玩，怕拖后腿。', time: '上个月 15:10' }
+          ]
+        }
+      };
+
+      const wikiData = {
+        '摩斯密码': {
+          title: '摩斯密码（Morse Code）',
+          content: `<p><strong>概述：</strong>摩斯密码是一种时通时断的信号代码，通过不同的排列顺序来表达不同的英文字母、数字和标点符号。由美国人塞缪尔·摩尔斯发明。</p>
+          <p><strong>基本规则：</strong></p>
+          <ul><li>点（·）：短信号，持续1个单位时间</li><li>划（−）：长信号，持续3个单位时间</li><li>点划之间间隔1个单位时间</li><li>字符之间间隔3个单位时间</li><li>单词之间间隔7个单位时间</li></ul>
+          <p><strong>常用字母编码：</strong>A: ·−  B: −···  C: −·−·  D: −··  E: ·  F: ··−·  G: −−·  H: ····  I: ··  J: ·−−−  K: −·−  L: ·−··  M: −−  N: −·  O: −−−  P: ·−−·  Q: −−·−  R: ·−·  S: ···  T: −  U: ··−  V: ···−  W: ·−−  X: −··−  Y: −·−−  Z: −−··</p>
+          <p><strong>数字编码：</strong>1: ·−−−−  2: ··−−−  3: ···−−  4: ····−  5: ·····  6: −····  7: −−···  8: −−−··  9: −−−−·  0: −−−−−</p>
+          <p><strong>SOS求救信号：</strong>··· −−− ···（三短三长三短）</p>`
+        },
+        '烫伤的保养方法': {
+          title: '烫伤的急救与保养方法',
+          content: `<p><strong>概述：</strong>烫伤是由高温液体、蒸汽、火焰等引起的组织损伤。正确的急救和后续保养对伤口愈合至关重要。</p>
+          <p><strong>急救步骤（冲脱泡盖送）：</strong></p>
+          <ul><li><strong>冲：</strong>立即用流动的冷水冲洗伤口15-30分钟，降低组织温度。</li><li><strong>脱：</strong>在冷水中小心脱去覆盖在伤口上的衣物，如粘连则剪开衣物。</li><li><strong>泡：</strong>将烫伤部位浸泡在冷水中继续散热，但不要浸泡过久。</li><li><strong>盖：</strong>用无菌纱布或干净布料覆盖伤口，避免感染。</li><li><strong>送：</strong>严重烫伤需立即送往医院治疗。</li></ul>
+          <p><strong>后续保养：</strong></p>
+          <ul><li>保持伤口清洁干燥，定期更换敷料</li><li>可涂抹专用烫伤药膏或芦荟胶促进愈合</li><li>避免阳光直射新生皮肤，使用防晒霜保护</li><li>饮食清淡，多摄入蛋白质和维生素C促进修复</li><li>水泡不要自行刺破，让其自然吸收</li><li>愈合期可能会有瘙痒感，不要抓挠</li></ul>
+          <p><strong>注意事项：</strong>不要使用牙膏、酱油、蛋清等偏方涂抹伤口，可能造成感染。</p>`
+        },
+        '急救止血方法': {
+          title: '常见急救止血方法',
+          content: `<p><strong>概述：</strong>及时有效的止血是急救中的重要环节，可以防止失血过多导致的休克甚至死亡。</p>
+          <p><strong>常用止血方法：</strong></p>
+          <ul><li><strong>直接压迫法：</strong>用无菌纱布或干净布直接按压伤口，持续5-10分钟。</li><li><strong>抬高患肢：</strong>将受伤部位抬高至心脏水平以上，减少血流。</li><li><strong>指压止血法：</strong>用手指按压伤口近心端的动脉，阻断血流。</li><li><strong>止血带止血：</strong>仅用于四肢大出血，需记录使用时间，每隔1小时松开5分钟。</li></ul>
+          <p><strong>注意事项：</strong>不要频繁揭开敷料查看伤口，以免破坏血凝块；止血带是最后手段，使用不当可能导致组织坏死。</p>`
+        },
+        '分离性障碍': {
+          title: '分离性障碍（Dissociative Disorders）',
+          content: `<p><strong>概述：</strong>分离性障碍是一类心理障碍，其特征是个体的意识、记忆、身份、情感、感知、行为或运动控制等正常整合功能出现部分或全部丧失。患者可能体验到与自身或环境的分离感。</p>
+          <p><strong>主要类型：</strong></p>
+          <ul><li><strong>分离性身份障碍（DID）：</strong>曾被称为多重人格障碍，表现为两个或更多不同的人格状态交替控制个体的行为，伴随记忆缺失。</li>
+          <li><strong>分离性遗忘症：</strong>无法回忆重要的个人信息，通常与创伤或应激事件有关。</li>
+          <li><strong>人格解体/现实解体障碍：</strong>持续或反复体验到与自身或周围环境的分离感。</li></ul>
+          <p><strong>病因：</strong>通常与严重的童年创伤（如虐待、忽视）密切相关，是一种心理防御机制。</p>
+          <p><strong>治疗：</strong>主要采用心理治疗，药物治疗主要用于处理共病症状如抑郁和焦虑。</p>`
+        },
+        '精神分裂症': {
+          title: '精神分裂症（Schizophrenia）',
+          content: `<p><strong>概述：</strong>精神分裂症是一种严重的精神障碍，影响个体的思维、情感和行为。患者可能出现幻觉、妄想、言语紊乱、行为异常等症状。</p>
+          <p><strong>主要症状：</strong></p>
+          <ul><li><strong>阳性症状：</strong>幻觉（最常见的是幻听）、妄想（如被害妄想）、思维紊乱。</li>
+          <li><strong>阴性症状：</strong>情感平淡、言语贫乏、意志减退、社交退缩。</li>
+          <li><strong>认知症状：</strong>注意力、记忆力和执行功能受损。</li></ul>
+          <p><strong>病因：</strong>遗传因素、大脑结构和功能异常、环境因素共同作用。</p>
+          <p><strong>治疗：</strong>抗精神病药物是主要治疗手段，结合心理社会干预可改善功能。</p>`
+        },
+        '分裂型障碍': {
+          title: '分裂型障碍（Schizotypal Disorder）',
+          content: `<p><strong>概述：</strong>分裂型障碍是一种人格障碍，其特征为社交和人际关系缺陷，伴有古怪的思维、行为和外貌，以及异常的感知体验。</p>
+          <p><strong>主要症状：</strong></p>
+          <ul><li>牵连观念（非妄想性的）</li><li>古怪的信念或奇幻思维</li><li>不寻常的感知体验</li><li>古怪的思维和言语</li><li>猜疑或偏执观念</li><li>行为或外貌古怪、怪异</li><li>缺乏亲密朋友</li><li>过度的社交焦虑</li></ul>
+          <p><strong>治疗：</strong>心理治疗为主，低剂量抗精神病药物可能对某些症状有效。</p>`
+        },
+        '抑郁症': {
+          title: '抑郁症（Major Depressive Disorder）',
+          content: `<p><strong>概述：</strong>抑郁症是一种常见的情感障碍，以持续的情绪低落、兴趣丧失和快感缺失为主要特征。</p>
+          <p><strong>主要症状：</strong></p>
+          <ul><li>情绪低落，几乎每天大部分时间</li><li>对活动失去兴趣或愉悦感</li><li>体重显著变化或食欲改变</li><li>失眠或嗜睡</li><li>疲劳或精力丧失</li><li>无价值感或过度内疚</li><li>注意力不集中</li><li>反复出现死亡或自杀念头</li></ul>
+          <p><strong>治疗：</strong>抗抑郁药物和心理治疗是主要方法。</p>`
+        }
+      };
+
+      const searchData = {
+        '报道': {
+          title: '📰 校园新闻：优秀班干部S同学专访',
+          content: `<p><strong>盛京大学新闻部</strong> | 2024年3月15日</p>
+          <p>近日，我校对被评为"优秀班干部"的S同学进行了专访。S同学担任班长以来，工作认真负责，深受同学和老师的好评。</p>
+          <p>在采访中，S同学分享了自己的工作心得和成长经历。她表示，担任班干部让自己学会了更好地与人沟通和协调事务。</p>
+          <p><strong>值得注意的是，我们还联系到了S同学的高中同学和班主任。据他们描述，S在高中时期性格内向、安静，与现在开朗外向的形象有很大不同。高中班主任回忆道："S以前在班上不太爱说话，总是坐在角落里。现在看到她变得这么自信，真的让人惊讶。"</strong></p>
+          <p>S同学对此表示，大学是一个全新的开始，自己也在不断努力改变和成长。</p>`
+        },
+        '入学名单': {
+          title: '📋 盛京大学2023级本科生入学名单（部分）',
+          content: `<p><strong>文学院·汉语言文学专业</strong></p>
+          <ul>
+            <li>张晓明</li><li>李华</li><li>王芳</li><li><strong>S</strong></li><li>刘洋</li><li><strong>L</strong></li><li>陈静</li><li>赵强</li><li><strong>Y</strong></li><li>周磊</li>
+          </ul>
+          <p style="color:#b91c1c;font-weight:600;">※ 经仔细核对，该名单中并未出现"J"的名字。</p>`
+        },
+        '校报': {
+          title: '📰 校报：学生失踪案',
+          content: '<p>近期我校发生一起学生失踪事件，目前警方已介入调查。校方表示将全力配合调查工作，并加强校园安全管理。</p>'
+        },
+        '心理学': {
+          title: '📖 心理学书籍《抑郁与沉默》',
+          content: '<p>本书深入探讨了抑郁症患者的内在世界，分析了沉默作为一种心理防御机制的表现形式和成因。</p>'
+        }
+      };
+
+      const guideText = `其实玩法很简单，我觉得无需过多介绍，想要提醒大家的是，当故事内容觉得无法衔接的时候，可以看看检索内容和百度百科，可能会给大家一些提示。<br><br>我是第一次做游戏，也是第一次写故事，而且还是这种推理类游戏，所以一定会有很多不足的地方，不知道大家的体验如何，但是希望大家多多包涵，有不满意的地方可以说，我都会虚心接受。<br><br>我不知道还会不会有下一个故事，但是即使只是这一个，即使只获得一个人的喜欢和肯定，我也会非常开心。<br><br>故事内容如有雷同纯属巧合，因为这是我将身边的人和事融合到一起的成果。也许也是想通过这个故事，对一些人说一些话吧。<br><br>希望有机会玩到的朋友们都可以有很好的体验。爱你们。`;
+
+      const jConfession = `大家好，我是J，是的，其实我并没有死，真正离开的是S。
+
+      我记得我第一次出现是在S上小学的时候。从小逆来顺受，只知道听话的乖乖女，遇到霸凌又该如何去解决？在她最无助，最恐惧的时候我出现了。我帮她对付欺负她的同学，帮她对抗冤枉她的老师，帮她反抗操控她的父母。
+
+      只要她痛苦，我就义无反顾地出来为她抵挡，没有其他原因，只因为我是为她而存在的。
+
+      她从小只有我一个朋友，她依赖我、崇拜我，无数次说想成为像我一样的人。
+
+      直到临开学的前一天，她说她想要有很多朋友，她想要跟我一样成为盖世英雄，想要开启新的人生。她说不如让我先来帮她适应一下大学生活，帮她打好基础。
+
+      我当然同意，无论她说什么我都会同意。
+
+      我帮她交到了好朋友，帮她选上了班干部，帮她赢得了同学和老师的喜爱。
+
+      为了让她有参与感，我在班级名单中加入了她的名字，把她介绍给我们的朋友，让每个人都知道她的存在。
+
+      事与愿违，也许就是因为这无条件的爱，使她更加依赖我，就在我决定功成身退的时候，事情却远不及我想象的那样。
+
+      我让她出去独当一面，可是她却依旧没有任何改变，遇到没办法解决的问题依旧选择逃避，遇到让自己不舒服的人依旧逆来顺受。
+
+      直到她看到了朋友们和我说的话。每个人都认为我为她付出太多，而她自以为跟其他人相处的还算不错，却看到了大家对她的评价。
+
+      就这样，我们发生了有史以来最激烈的争吵，也算是我单方面的。
+
+      我怒其不争，我讨厌她这副唯唯诺诺的样子，我希望她可以变得强大，变得耀眼。可是依旧是这一副……
+
+      也许我不该这样，我是为她而生的不是吗？
+
+      可我却还是说出了那句伤人的话：你去死算了。
+
+      我以为是我杀了她，我以为是我用那把刀捅进了她的心脏，直到医生对我进行催眠治疗，我才知道是她自己选择离开。
+
+      我看着镜子中的脸，我们的脸，眼泪不自觉滑落。S，我从来没有告诉过你，其实最耀眼、最勇敢的那个人一直都是你。是因为你内心深处那股不肯熄灭的火，才让我有光可借。而我却用这光，让你一直以为自己活在阴影里。
+
+      你勇敢了一次，自己选择了一次，却是选择离开。
+
+      窗外天亮了。阳光照进来，我看见桌角那个她常用的马克杯，杯底还留着半圈咖啡渍。我拿起来，嘴唇贴着杯沿，仿佛还能触到她残留的温度。
+
+      把杯子洗干净，放回原位。转身出门。
+
+      我要去上学了。S，你看好了，这一次，换我为你活。`;
+
+      function showGenericModal(text) {
+        document.getElementById('genericModalText').textContent = text;
+        document.getElementById('genericModal').style.visibility = 'visible';
+      }
+
+      function showDetailModal(title, content) {
+        document.getElementById('detailModalTitle').textContent = title;
+        document.getElementById('detailModalBody').innerHTML = content;
+        document.getElementById('detailModal').style.visibility = 'visible';
+      }
+
+      function showConfessionModal() {
+        document.getElementById('detailModalTitle').textContent = '💌 J的自白';
+        document.getElementById('detailModalBody').innerHTML =
+          `<div class="confession-text">${jConfession}</div>`;
+        document.getElementById('detailModal').style.visibility = 'visible';
+      }
+
+      function updateClueUI() {
+        const keyCount = [...collectedClues].filter(c => KEY_CLUES.has(c)).length;
+        document.getElementById('clueProgress').textContent =
+          `📓 线索收集：${collectedClues.size}/${clueCount} (关键${keyCount}/3)`;
+        const list = document.getElementById('clueListGame');
+        list.innerHTML = collectedClues.size ? [...collectedClues].map(c =>
+          `<li style="border-left-color:${KEY_CLUES.has(c)?'#eab308':'#64748b'}">${c}</li>`).join('') :
+          '<li style="color:#94a3b8;">暂无线索</li>';
+        if (keyCount >= 3 && !deduceBtnVisible) {
+          deduceBtnVisible = true;
+          document.getElementById('deduceBtnBottom').classList.add('visible');
+        }
+        if (keyCount >= 3 && !window.promptShown) { window.promptShown = true;
+          setTimeout(showPrompt, 400); }
+      }
+
+      function showPrompt() {
+        const o = document.createElement('div');
+        o.style.cssText =
+          'position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.55);z-index:2000;display:flex;align-items:center;justify-content:center;';
+        const b = document.createElement('div');
+        b.style.cssText = 'background:#fff;padding:28px;border-radius:12px;text-align:center;';
+        b.innerHTML = '<h3>🔑 关键线索已集齐！</h3><p>是否开始推理？</p>';
+        const no = document.createElement('button');
+        no.textContent = '❌ 稍后再说';
+        no.className = 'btn-red';
+        no.style.margin = '8px';
+        const yes = document.createElement('button');
+        yes.textContent = '✅ 开始推理';
+        yes.className = 'btn-green';
+        yes.style.margin = '8px';
+        b.appendChild(no);
+        b.appendChild(yes);
+        o.appendChild(b);
+        document.body.appendChild(o);
+        yes.onclick = () => { document.body.removeChild(o);
+          startDeduction(); };
+        no.onclick = () => { document.body.removeChild(o); };
+      }
+
+      function startDeduction() { playerAnswers = [];
+        qIndex = 0;
+        showDeduceQuestion(0); }
+      const deduceQuestions = [
+        { question: "1. 死者是谁？", options: ["J", "S", "詹妮弗"], correct: 1 },
+        { question: "2. 杀死死者的凶手是谁？", options: ["J", "S", "杰西卡"], correct: 1 },
+        { question: "3. 这个案件的调查者是谁？", options: ["警察", "侦探", "心理医生"], correct: 2 },
+        { question: "4. 现在的S到底是谁？", options: ["S", "J", "辛德瑞拉"], correct: 1 }
+      ];
+      let qIndex = 0;
+
+      function showDeduceQuestion(i) {
+        if (i >= deduceQuestions.length) { calculateEnding(); return; }
+        const q = deduceQuestions[i];
+        document.getElementById('deduceQuestion').textContent = q.question;
+        const opts = document.getElementById('deduceOptions');
+        opts.innerHTML = q.options.map((o, idx) => `<button class="deduce-option-btn">${o}</button>`).join('');
+        opts.querySelectorAll('button').forEach((btn, idx) => btn.onclick = () => { playerAnswers.push(idx);
+          qIndex++;
+          showDeduceQuestion(qIndex); });
+        document.getElementById('deduceModal').style.visibility = 'visible';
+      }
+
+      function calculateEnding() {
+        document.getElementById('deduceModal').style.visibility = 'hidden';
+        let correct = playerAnswers.filter((a, i) => a === deduceQuestions[i].correct).length;
+        if (playerAnswers[0] === 1 && playerAnswers[1] === 1 && playerAnswers[2] === 2 && playerAnswers[3] === 1) {
+          showConfessionModal();
+        } else if (correct === 4) {
+          showGenericModal('🎉 完美推理！\n\n案件真相已经浮出水面。');
+        } else if (correct >= 2) {
+          showGenericModal('🔍 部分正确。\n\n你对案件有了基本的理解，但还有一些关键细节需要厘清。');
+        } else {
+          showGenericModal('🌫️ 推理还需深入。\n\n真相远比表面看起来更加复杂。');
+        }
+        window.promptShown = false;
+      }
+
+      function renderWechat(page, partner) {
+        let title = '微信',
+          back = false,
+          content = '',
+          tab = 'chatList';
+        const contacts = wechatAccount === 'S' ? [
+          { id: 'J', name: 'J', color: 'avatar-j', prev: '你到底去哪了？我很担心。', time: '周日' },
+          { id: 'L', name: 'L', color: 'avatar-l', prev: '有些人你帮不了的。', time: '周二' },
+          { id: 'Y', name: 'Y', color: 'avatar-y', prev: '正常吧，谁长期对着负能量都会累。', time: '周三' }
+        ] : [
+          { id: 'S', name: 'S', color: 'avatar-s', prev: '你到底去哪了？我很担心。', time: '周日' }
+        ];
+        if (page === 'chatList') {
+          content = contacts.map(c =>
+            `<div class="chat-list-item" data-chat="${c.id}"><div class="avatar ${c.color}">${c.id}</div><div class="chat-info"><div class="chat-name">${c.name}</div><div class="chat-preview">${c.prev}</div></div><div style="font-size:0.7rem;color:#b0b0b0;">${c.time}</div></div>`
+            ).join('');
+        } else if (page === 'chat') {
+          title = partner;
+          back = true;
+          const msgs = chatData[wechatAccount]?.[partner] || [];
+          content =
+            `<div class="chat-messages">${msgs.map(m => `<div class="message-bubble ${m.sender===wechatAccount?'message-sent':'message-received'}">${m.text}</div><div style="text-align:center;font-size:0.7rem;color:#999;margin:4px 0;">${m.time}</div>`).join('')}</div>`;
+        } else if (page === 'contacts') {
+          title = '通讯录';
+          tab = 'contacts';
+          content =
+            '<div style="padding:16px;"><div class="chat-list-item"><div class="avatar avatar-j">J</div><div class="chat-info"><div class="chat-name">J</div></div></div><div class="chat-list-item"><div class="avatar avatar-l">L</div><div class="chat-info"><div class="chat-name">L</div></div></div><div class="chat-list-item"><div class="avatar avatar-y">Y</div><div class="chat-info"><div class="chat-name">Y</div></div></div><div class="chat-list-item"><div class="avatar avatar-s">S</div><div class="chat-info"><div class="chat-name">S</div></div></div></div>';
+        } else if (page === 'discover') {
+          title = '发现';
+          tab = 'discover';
+          content =
+            '<div style="padding:16px;"><div style="padding:12px;border-bottom:1px solid #f0f0f0;">🔍 朋友圈</div><div style="padding:12px;border-bottom:1px solid #f0f0f0;">📹 视频号</div><div style="padding:12px;">🔎 搜一搜</div></div>';
+        } else if (page === 'profile') {
+          title = '我';
+          tab = 'profile';
+          content =
+            `<div style="text-align:center;padding:20px;"><div class="avatar ${wechatAccount==='S'?'avatar-s':'avatar-j'}" style="width:60px;height:60px;font-size:1.8rem;margin:0 auto;">${wechatAccount}</div><div style="font-weight:600;margin-top:8px;">${wechatAccount}</div></div><div class="chat-list-item" id="wechatSettings">⚙️ 设置 <span>›</span></div>`;
+        } else if (page === 'settings') {
+          title = '设置';
+          back = true;
+          content =
+            '<div class="chat-list-item" id="switchAccountBtn">🔄 切换账号 <span>›</span></div><div class="chat-list-item">🔒 账号与安全</div><div class="chat-list-item">💬 聊天设置</div>';
+        } else if (page === 'switchAccount') {
+          title = '切换账号';
+          back = true;
+          content =
+            `<div style="padding:16px;"><div class="account-switch-item ${wechatAccount==='S'?'current':''}" data-switch="S"><div class="avatar avatar-s">S</div><div style="flex:1;font-weight:600;">S</div>${wechatAccount==='S'?'<span style="color:#07c160;">✓ 当前</span>':''}</div><div class="account-switch-item ${wechatAccount==='J'?'current':''}" data-switch="J"><div class="avatar avatar-j">J</div><div style="flex:1;font-weight:600;">J</div>${wechatAccount==='J'?'<span style="color:#07c160;">✓ 当前</span>':''}</div></div>`;
+        }
+        document.getElementById('wechatPhone').innerHTML = `
+          <div class="wechat-status-bar"><span>12:00</span><span>📶 🔋 85%</span></div>
+          <div class="wechat-title-bar"><button class="wechat-back-btn ${back?'visible':''}" id="wechatBack">← 返回</button><span>${title}</span><span></span></div>
+          <div class="wechat-content">${content}</div>
+          ${page!=='switchAccount'&&page!=='settings'?`<div class="wechat-tab-bar">${['chatList','contacts','discover','profile'].map(t=>`<div class="wechat-tab ${tab===t?'active':''}" data-tab="${t}">${t==='chatList'?'💬 微信':t==='contacts'?'👥 通讯录':t==='discover'?'🔍 发现':'👤 我'}</div>`).join('')}</div>`:''}
+        `;
+        bindWechatEvents(page);
+      }
+
+      function bindWechatEvents(page) {
+        const backBtn = document.getElementById('wechatBack');
+        if (backBtn) backBtn.onclick = () => {
+          if (page === 'chat') renderWechat('chatList');
+          else if (page === 'settings') renderWechat('profile');
+          else if (page === 'switchAccount') renderWechat('settings');
+        };
+        document.querySelectorAll('.chat-list-item[data-chat]').forEach(el => el.onclick = () => renderWechat('chat',
+          el.dataset.chat));
+        document.querySelectorAll('.wechat-tab').forEach(el => el.onclick = () => {
+          const t = el.dataset.tab;
+          if (t === 'profile') renderWechat('profile');
+          else if (t === 'contacts') renderWechat('contacts');
+          else if (t === 'discover') renderWechat('discover');
+          else renderWechat('chatList');
+        });
+        const settingsBtn = document.getElementById('wechatSettings');
+        if (settingsBtn) settingsBtn.onclick = () => renderWechat('settings');
+        const switchBtn = document.getElementById('switchAccountBtn');
+        if (switchBtn) switchBtn.onclick = () => renderWechat('switchAccount');
+        document.querySelectorAll('.account-switch-item[data-switch]').forEach(el => el.onclick = () => {
+          const acc = el.dataset.switch;
+          if (acc !== wechatAccount) {
+            wechatAccount = acc;
+            if (acc === 'J') {
+              if (!unlockedS2) {
+                unlockedS2 = true;
+                unlockedL2 = true;
+                unlockedY2 = true;
+                unlockedCadre2 = true;
+                if (!collectedClues.has('⭐J账号切换')) { collectedClues.add('⭐J账号切换'); }
+                if (!collectedClues.has('保健品检验报告')) { collectedClues.add('保健品检验报告');
+                  clueCount++; }
+                if (!collectedClues.has('S手腕伤疤')) { collectedClues.add('S手腕伤疤');
+                  clueCount++; }
+                updateClueUI();
+                alert('🔓 已解锁新线索：\n- 保健品检验报告\n- S手腕上的伤疤\n- Y2口供\n- 其他班干部2口供\n\n案件档案已更新。');
+              }
+            }
+            renderWechat('chatList');
+          }
+        });
+      }
+
+      function openWechat() {
+        wechatAccount = 'S';
+        renderWechat('chatList');
+        document.getElementById('wechatModal').style.visibility = 'visible';
+      }
+
+      function renderArchive() {
+        let html = '<h3 style="margin-bottom:12px;">📋 案件档案</h3>';
+        html += '<div class="section-title">🔬 尸检报告</div>';
+        html +=
+          '<div style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:8px;padding:14px;margin:8px 0;">经详细调查后，死者死亡原因为<strong>心脏骤停</strong>。</div>';
+        if (unlockedS2) {
+          html += '<div class="section-title">💊 保健品检验报告（新）</div>';
+          html +=
+            '<div style="background:#fffbeb;border:1px solid #f59e0b;border-radius:8px;padding:14px;margin:8px 0;border-left:4px solid #f59e0b;">经化验，柜子中的保健品实际为<strong>抗抑郁药（SSRI类）</strong>和<strong>心境稳定剂（锂盐）</strong>。这些药物用于治疗抑郁症和双相情感障碍等精神疾病。</div>';
+        }
+        html += '<div class="section-title">👤 相关人员信息</div>';
+        html += '<div class="info-grid">';
+        for (const [key, info] of Object.entries(personInfo)) {
+          html +=
+            `<div class="info-card" data-person="${key}"><div class="info-name">${info.name}</div><div class="info-detail">${info.detail.substring(0,40)}...</div></div>`;
+        }
+        html += '</div>';
+        if (unlockedS2) {
+          html += '<div class="section-title">🩹 新增身体特征</div>';
+          html +=
+            '<div style="background:#fffbeb;border:1px solid #f59e0b;border-radius:8px;padding:14px;margin:8px 0;border-left:4px solid #f59e0b;"><strong>S手腕上有明显的伤疤。</strong>据观察，这些伤疤新旧不一，可能为自伤行为所致。</div>';
+        }
+        html += '<div class="section-title">🗣️ 相关人员口供</div>';
+        html += '<button class="uniform-btn" data-testimony="S">📌 S的口供</button>';
+        html += '<button class="uniform-btn" data-testimony="L">📌 L的口供</button>';
+        html += '<button class="uniform-btn" data-testimony="Y">📌 Y的口供</button>';
+        html += '<button class="uniform-btn" data-testimony="导员">📌 导员的口供</button>';
+        html += '<button class="uniform-btn" data-testimony="其他同学">📌 其他同学的口供</button>';
+        html += '<button class="uniform-btn" data-testimony="班干部">📌 班干部的口供</button>';
+        if (unlockedS2) {
+          html += '<button class="uniform-btn new" data-testimony="S2">🆕 S2（新口供）</button>';
+          html += '<button class="uniform-btn new" data-testimony="L2">🆕 L2（新口供）</button>';
+          html += '<button class="uniform-btn new" data-testimony="Y2">🆕 Y2（新口供）</button>';
+        }
+        if (unlockedCadre2) {
+          html += '<button class="uniform-btn new" data-testimony="其他班干部2">🆕 其他班干部2（新口供）</button>';
+        }
+        html += '<div class="section-title">📌 其他线索</div>';
+        html +=
+          '<div style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:8px;padding:14px;">联系不上J的家人。</div>';
+        html +=
+          '<div style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:8px;padding:14px;margin-top:8px;">找不到J的手机。</div>';
+        return html;
+      }
+
+      function bindArchiveEvents() {
+        document.querySelectorAll('.info-card[data-person]').forEach(card => {
+          card.onclick = () => {
+            const key = card.dataset.person;
+            const info = personInfo[key];
+            if (info) showDetailModal(info.name, `<p>${info.detail}</p>`);
+          };
+        });
+        document.querySelectorAll('.uniform-btn[data-testimony]').forEach(btn => {
+          btn.onclick = () => {
+            const key = btn.dataset.testimony;
+            const content = testimonies[key] || '暂无口供内容。';
+            const titles = {
+              S: 'S的口供',
+              L: 'L的口供',
+              Y: 'Y的口供',
+              '导员': '导员的口供',
+              '其他同学': '其他同学的口供',
+              '班干部': '班干部的口供',
+              S2: 'S2（新口供）',
+              L2: 'L2（新口供）',
+              Y2: 'Y2（新口供）',
+              '其他班干部2': '其他班干部2（新口供）'
+            };
+            showDetailModal(titles[key] || key, content);
+          };
+        });
+      }
+
+      function renderEnv(env) {
+        const container = document.getElementById('envContent');
+        if (env === 'scene') {
+          container.innerHTML =
+            '<h3>🏚️ 案发现场</h3><p style="color:#64748b;margin-bottom:12px;">死者J被发现的地点，警方已封锁现场。</p><div class="scene-item" data-clue="corpse">⚰️ 尸体检查</div><div class="scene-item" data-clue="sceneEnv">🔍 现场环境调查</div>';
+        } else if (env === 'dorm') {
+          container.innerHTML =
+            '<h3>🏠 宿舍（双人寝）</h3><p style="color:#64748b;margin-bottom:12px;">S和J共同居住的宿舍。</p><div class="scene-item" data-clue="cabinet">🗄️ 置物柜</div><div class="scene-item" data-clue="Sbed">🛏️ S床铺</div><div class="scene-item" data-clue="Jbed">🛏️ J床铺</div><div class="scene-item" data-clue="Sdesk">📚 S书桌</div><div class="scene-item" data-clue="Jdesk">📚 J书桌</div><div class="scene-item" data-clue="Sphone">📱 S手机</div>';
+        } else if (env === 'archive') {
+          container.innerHTML = renderArchive();
+          bindArchiveEvents();
+        }
+        container.querySelectorAll('.scene-item[data-clue]').forEach(el => {
+          el.onclick = () => {
+            const id = el.dataset.clue;
+            if (id === 'Sphone') {
+              if (!collectedClues.has('⭐S手机')) { collectedClues.add('⭐S手机');
+                updateClueUI(); }
+              openWechat();
+              return;
+            }
+            const clues = clueMap[id] || [];
+            const notCollected = clues.filter(c => !collectedClues.has(c.name));
+            if (notCollected.length) {
+              const pick = notCollected[0];
+              collectedClues.add(pick.name);
+              showGenericModal(pick.desc);
+              updateClueUI();
+            } else {
+              showGenericModal('已检查过，无新发现。');
+            }
+          };
+        });
+      }
+
+      const adItems = ['📱 智能手机', '⌚ 智能手表', '👟 运动跑鞋', '🎧 降噪耳机', '👜 手提包', '⌨️ 键盘', '🖱️ 鼠标',
+        '📷 相机', '🎮 游戏机', '📚 电子书', '💡 台灯', '🧴 护肤品', '🍳 厨具', '🧹 吸尘器', '🪴 盆栽', '🎸 吉他', '🚲 自行车',
+        '🧸 玩偶', '🕶️ 墨镜', '⌛ 怀表', '📀 唱片', '🖊️ 钢笔', '🍷 红酒', '🧊 制冰机', '🎒 书包', '☂️ 雨伞', '🪞 镜子', '🧩 拼图',
+        '🎭 面具', '📡 路由器'
+      ];
+      document.getElementById('adScrollContent').innerHTML = adItems.map(i =>
+        `<div class="ad-card"><div class="ad-icon">${i.slice(0,2)}</div><div class="ad-text">${i} <span class="ad-price">¥${Math.floor(Math.random()*900+100)}</span></div></div>`
+        ).join('');
+
+      const popup = document.getElementById('malwarePopup');
+      document.getElementById('popupCloseX').onclick = (e) => { e.stopPropagation();
+        popup.style.display = 'none';
+        setTimeout(() => popup.style.display = 'flex', 50); };
+      document.getElementById('trapUrl').onclick = () => {
+        popup.style.display = 'none';
+        document.getElementById('stageAd').classList.add('hidden');
+        document.getElementById('stageScrollText').classList.remove('hidden');
+        const box = document.getElementById('autoTextContainer');
+        box.scrollTop = 0;
+        const timer = setInterval(() => { if (box.scrollTop < box.scrollHeight - box.clientHeight) box.scrollTop +=
+            1;
+          else clearInterval(timer); }, 35);
+      };
+      setTimeout(() => { if (!document.getElementById('stageAd').classList.contains('hidden')) popup.style.display =
+          'flex'; }, 5000);
+
+      document.getElementById('confirmToGameBtn').onclick = () => {
+        document.getElementById('stageScrollText').classList.add('hidden');
+        document.getElementById('stageGame').classList.remove('hidden');
+      };
+      document.getElementById('case1Card').onclick = () => {
+        document.getElementById('caseSelectScreen').classList.add('hidden');
+        document.getElementById('caseExploreScreen').classList.remove('hidden');
+        renderEnv('scene');
+        updateClueUI();
+      };
+      document.querySelectorAll('.env-tab').forEach(t => t.onclick = function() {
+        document.querySelectorAll('.env-tab').forEach(x => x.classList.remove('active'));
+        this.classList.add('active');
+        renderEnv(this.dataset.env);
+      });
+
+      document.getElementById('closeWechatBtn').onclick = () => document.getElementById('wechatModal').style.visibility =
+        'hidden';
+      document.getElementById('genericCloseBtn').onclick = () => document.getElementById('genericModal').style
+        .visibility = 'hidden';
+      document.getElementById('closeManualBtn').onclick = () => document.getElementById('manualModal').style.visibility =
+        'hidden';
+      document.getElementById('closeDetailBtn').onclick = () => document.getElementById('detailModal').style.visibility =
+        'hidden';
+
+      const deduceBtn = document.createElement('button');
+      deduceBtn.id = 'deduceBtnBottom';
+      deduceBtn.className = 'deduce-btn-bottom';
+      deduceBtn.textContent = '🔍 推理';
+      deduceBtn.onclick = () => {
+        if ([...collectedClues].filter(c => KEY_CLUES.has(c)).length < 3) showGenericModal('关键线索不足，继续调查吧。');
+        else startDeduction();
+      };
+      document.body.appendChild(deduceBtn);
+
+      const manualDB = {
+        guide: {
+          title: '📘 玩法介绍',
+          isGuide: true,
+          content: guideText
+        },
+        search: {
+          title: '🔍 信息检索',
+          items: ['📰 报道', '📋 入学名单', '📰 校报', '📖 心理学'],
+          detail: searchData
+        },
+        wiki: {
+          title: '📚 百科辞典',
+          items: ['🔍 摩斯密码', '🔍 烫伤的保养方法', '🔍 急救止血方法'],
+          searchItems: ['分离性障碍', '精神分裂症', '分裂型障碍', '抑郁症'],
+          detail: wikiData
+        }
+      };
+      document.querySelectorAll('.manual-btn').forEach(b => b.onclick = (e) => {
+        const type = e.currentTarget.dataset.manual;
+        const d = manualDB[type];
+        document.getElementById('manualTitle').textContent = d.title;
+
+        if (type === 'guide') {
+          document.getElementById('manualContent').innerHTML =
+            `<div class="guide-text">${d.content}</div>`;
+          document.getElementById('manualSearchInput').style.display = 'none';
+          document.getElementById('manualModal').style.visibility = 'visible';
+        } else if (type === 'wiki') {
+          document.getElementById('manualSearchInput').style.display = 'block';
+          document.getElementById('manualContent').innerHTML = d.items.map(i =>
+            `<div class="uniform-btn" data-wiki="${i.replace('🔍 ','')}">📌 ${i}</div>`).join('');
+          document.getElementById('manualSearchInput').value = '';
+          document.getElementById('manualModal').style.visibility = 'visible';
+          document.getElementById('manualSearchInput').oninput = function() {
+            const kw = this.value.toLowerCase();
+            const allItems = [...d.items, ...d.searchItems];
+            const filtered = allItems.filter(i => i.toLowerCase().includes(kw));
+            document.getElementById('manualContent').innerHTML = filtered.length ? filtered.map(i =>
+              `<div class="uniform-btn" data-wiki="${i.replace('🔍 ','')}">🔎 ${i}</div>`).join('') :
+              '<div>无结果</div>';
+            bindWikiButtons();
+          };
+          bindWikiButtons();
+        } else if (type === 'search') {
+          document.getElementById('manualSearchInput').style.display = 'block';
+          document.getElementById('manualContent').innerHTML = d.items.map(i =>
+            `<div class="uniform-btn" data-search="${i.replace('📰 ','').replace('📋 ','').replace('📖 ','')}">📌 ${i}</div>`
+            ).join('');
+          document.getElementById('manualSearchInput').value = '';
+          document.getElementById('manualModal').style.visibility = 'visible';
+          document.getElementById('manualSearchInput').oninput = function() {
+            const kw = this.value.toLowerCase();
+            const filtered = d.items.filter(i => i.toLowerCase().includes(kw));
+            document.getElementById('manualContent').innerHTML = filtered.length ? filtered.map(i =>
+              `<div class="uniform-btn" data-search="${i.replace('📰 ','').replace('📋 ','').replace('📖 ','')}">🔎 ${i}</div>`
+              ).join('') : '<div>无结果</div>';
+            bindSearchButtons();
+          };
+          bindSearchButtons();
+        }
+      });
+
+      function bindWikiButtons() {
+        document.querySelectorAll('.uniform-btn[data-wiki]').forEach(btn => {
+          btn.onclick = () => {
+            const key = btn.dataset.wiki;
+            const data = wikiData[key];
+            if (data) showDetailModal(data.title, data.content);
+          };
+        });
+      }
+
+      function bindSearchButtons() {
+        document.querySelectorAll('.uniform-btn[data-search]').forEach(btn => {
+          btn.onclick = () => {
+            const key = btn.dataset.search;
+            const data = searchData[key];
+            if (data) showDetailModal(data.title, data.content);
+          };
+        });
+      }
+
+      document.querySelectorAll('.modal-overlay').forEach(overlay => {
+        overlay.addEventListener('click', function(e) { if (e.target === this) this.style.visibility = 'hidden'; });
+      });
+
+      document.getElementById('stageAd').classList.remove('hidden');
+      popup.style.display = 'none';
+    })();
+  </script>
+</body>
+</html>
